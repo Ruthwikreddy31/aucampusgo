@@ -311,22 +311,8 @@ export const deliveryService = {
   },
 
   async getStats(): Promise<DeliveryStats> {
-    try {
-      const { data } = await api.get<DeliveryStats>('/api/delivery/stats')
-      return data
-    } catch {
-      const history = await this.getHistory()
-      const active = await this.getActiveOrders()
-      return {
-        todayDeliveries: history.length,
-        totalDeliveries: history.length + 18,
-        activeDeliveries: active.length,
-        todayEarnings: history.length * 35,
-        totalEarnings: (history.length + 18) * 35,
-        earningPerDelivery: 35,
-        rating: 4.9,
-      }
-    }
+    const { data } = await api.get<DeliveryStats>('/api/delivery/stats')
+    return data
   },
 
   async getCustomerContact(orderId: number): Promise<{

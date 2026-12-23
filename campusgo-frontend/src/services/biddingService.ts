@@ -162,63 +162,15 @@ export const biddingService = {
    * Wallet & Financial Ledger
    */
   async getWallet(courierId?: number): Promise<DeliveryPartnerWallet> {
-    const cid = courierId || getCurrentUser()?.id || 101
-    const today = new Date().toISOString().split('T')[0]
+    const cid = courierId ?? getCurrentUser()?.id
+    if (!cid) throw new Error('Sign in as a delivery partner to view your wallet.')
 
     try {
       const { data } = await api.get<DeliveryPartnerWallet>(`/api/wallet/partner/${cid}/wallet`)
       return data
     } catch {
-      try {
-        const { data } = await api.get<DeliveryPartnerWallet>(`/api/bidding/courier/${cid}/wallet`)
-        return data
-      } catch {
-        const wallets = getStoredWallets()
-      if (!wallets[cid]) {
-        wallets[cid] = {
-          userId: cid,
-          balance: 285,
-          todayEarnings: 85,
-          todayDailyFeePaid: true,
-          totalDeliveries: 38,
-          rating: 4.8,
-          transactions: [
-            {
-              id: 1,
-              userId: cid,
-              type: 'DELIVERY_EARNING',
-              amount: 25,
-              referenceType: 'ORDER',
-              referenceId: 'CG-2026-8812',
-              description: 'Earnings for Order #CG-2026-8812',
-              createdAt: new Date(Date.now() - 1000 * 60 * 45).toISOString(),
-            },
-            {
-              id: 2,
-              userId: cid,
-              type: 'DELIVERY_EARNING',
-              amount: 35,
-              referenceType: 'ORDER',
-              referenceId: 'CG-2026-8815',
-              description: 'Earnings for Order #CG-2026-8815',
-              createdAt: new Date(Date.now() - 1000 * 60 * 120).toISOString(),
-            },
-            {
-              id: 3,
-              userId: cid,
-              type: 'DAILY_FEE',
-              amount: -10,
-              referenceType: 'DAILY_FEE',
-              referenceId: `DAILY-${today}`,
-              description: `Daily CampusGo Platform Fee (${today})`,
-              createdAt: new Date(Date.now() - 1000 * 60 * 300).toISOString(),
-            },
-          ],
-        }
-        saveStoredWallets(wallets)
-      }
-      return wallets[cid]
-      }
+      const { data } = await api.get<DeliveryPartnerWallet>(`/api/bidding/courier/${cid}/wallet`)
+      return data
     }
   },
 

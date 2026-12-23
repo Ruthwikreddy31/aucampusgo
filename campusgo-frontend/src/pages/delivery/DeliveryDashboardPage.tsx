@@ -57,7 +57,9 @@ export default function DeliveryDashboardPage() {
         setDailyFeeError('')
       } else {
         const msg = feeResult.reason?.message || ''
-        if (!msg.includes('timeout')) {
+        if (msg.includes('timeout')) {
+          setDailyFeeError('Connecting to server... Unable to verify your daily pass yet.')
+        } else {
           setDailyFeeError(msg || 'Cannot connect to the server to verify your pass.')
         }
       }
@@ -116,7 +118,7 @@ export default function DeliveryDashboardPage() {
     {
       icon: CheckCircle,
       label: 'Total Completed',
-      value: stats?.totalDeliveries ?? 0,
+      value: stats ? stats.totalDeliveries : '—',
       color: 'text-emerald-400',
       bg: 'bg-emerald-500/10 border-emerald-500/20',
       link: '/delivery/history'
@@ -143,7 +145,7 @@ export default function DeliveryDashboardPage() {
           </div>
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Total Courier Earnings</p>
-            <p className="text-lg font-black text-white">₹{stats?.totalEarnings ?? 0}</p>
+            <p className="text-lg font-black text-white">{stats ? `₹${stats.totalEarnings}` : '—'}</p>
           </div>
         </div>
       </div>
@@ -163,8 +165,8 @@ export default function DeliveryDashboardPage() {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-black text-white">Daily Campus Access Pass</h2>
-              <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full ${dailyFee?.status === 'PAID' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : dailyFeeError ? 'bg-red-500/20 text-red-300 border border-red-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}`}>
-                {dailyFee?.status === 'PAID' ? '🟢 Active Today (₹10 Paid)' : dailyFeeError ? '⚠ Pass status unavailable' : '🟡 Unpaid (₹10/Day)'}
+              <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full ${dailyFee?.status === 'PAID' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : dailyFeeError ? 'bg-red-500/20 text-red-300 border border-red-500/30' : loading ? 'bg-slate-700 text-slate-300 border border-slate-600' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}`}>
+                {dailyFee?.status === 'PAID' ? '🟢 Active Today (₹10 Paid)' : dailyFeeError ? '⚠ Pass status unavailable' : loading ? 'Checking pass status...' : '🟡 Unpaid (₹10/Day)'}
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-0.5">
@@ -183,7 +185,7 @@ export default function DeliveryDashboardPage() {
           >
             <RefreshCw size={14} className={loading ? 'animate-spin' : ''} /> Retry Pass Check
           </button>
-        ) : dailyFee?.status !== 'PAID' && (
+        ) : (!loading && dailyFee?.status !== 'PAID') && (
           <button
             type="button"
             disabled={payingFee}
@@ -256,8 +258,10 @@ export default function DeliveryDashboardPage() {
         ) : (
           <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6 text-center text-slate-400">
             <Wallet size={32} className="mx-auto mb-2 text-slate-600" />
-            <p className="text-sm font-bold text-slate-300">Wallet ledger</p>
-            <p className="text-xs text-slate-500 mt-1">Earnings and fees record</p>
+            <p className="text-sm font-bold text-slate-300">Wallet ledger unavailable</p>
+            <p className="text-xs text-slate-500 mt-1">
+              {dashboardError ? 'Reconnect to the server to view your real earnings and fees.' : 'No wallet transactions recorded yet.'}
+            </p>
           </div>
         )}
 

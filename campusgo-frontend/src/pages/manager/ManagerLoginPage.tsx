@@ -258,15 +258,14 @@ export default function ManagerLoginPage() {
             </form>
           )}
 
-          {/* Quick Demo Credentials Info */}
-          <div className="rounded-2xl border border-slate-800/80 bg-slate-950/50 p-3 text-[11px] text-slate-400 space-y-1">
-            <span className="font-extrabold text-amber-400 block uppercase tracking-wider text-[10px]">
-              Default Manager Credentials:
+          {/* Help Note */}
+          <div className="rounded-2xl border border-slate-800/80 bg-slate-950/50 p-3 text-[11px] text-slate-400">
+            <span className="font-extrabold text-amber-400 block uppercase tracking-wider text-[10px] mb-1">
+              Need Access?
             </span>
-            <div className="font-mono text-slate-300 flex justify-between">
-              <span>manager@campusgo.com</span>
-              <span className="text-slate-400">Admin@12345678</span>
-            </div>
+            <p className="leading-relaxed">
+              Use your registered manager password or switch to <strong className="text-slate-300">Email OTP Login</strong>. Contact your CampusGo administrator if your account has not been provisioned.
+            </p>
           </div>
         </div>
 

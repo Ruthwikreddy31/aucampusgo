@@ -72,7 +72,7 @@ export default function DeliveryOrdersPage() {
         deliveryService.getAvailableOrders(),
         deliveryService.getActiveOrders(),
         deliveryService.getStats().catch(() => null),
-        biddingService.getDailyFee(user?.id).catch(() => null),
+        biddingService.getDailyFeeStatus(user?.id).catch(() => null),
       ])
 
       if (feeResult) {
